@@ -6,8 +6,10 @@ import ar.edu.utn.frc.tup.piii.repositories.DisponibilidadTurnosRepository;
 import ar.edu.utn.frc.tup.piii.repositories.TurnoRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.hibernate.validator.internal.constraintvalidators.bv.PatternValidator;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.TypeToken;
+import org.springframework.format.datetime.DateFormatter;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Service;
@@ -15,6 +17,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -34,10 +37,31 @@ public class TurnoServiceImpl implements TurnoService {
 
     private final DisponibilidadTurnosRepository disponibilidadTurnosRepository;
 
+    private static final DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
+
     @Override
     public TurnoDTO createTurno(NewTurnoDTO newTurnoDTO) {
         // TODO: Implementar la lógica para agendar un turno
-       return null;
+        PacienteDTO pacienteDTO = pacienteService.getPacienteById(newTurnoDTO.getPacienteId());
+        ExtractorDTO extractorDTO = extractorService.getExtractorById(newTurnoDTO.getExtractorId());
+        EstudioDTO estudioDTO = estudioService.getEstudioById(newTurnoDTO.getEstudioId());
+
+        PacienteEntity pacienteEntity = modelMapper.map(pacienteDTO, PacienteEntity.class);
+        ExtractorEntity extractorEntity = modelMapper.map(extractorDTO, ExtractorEntity.class);
+        EstudioEntity estudioEntity = modelMapper.map(estudioDTO, EstudioEntity.class);
+
+        LocalDateTime fechaHora = LocalDateTime.parse(newTurnoDTO.getFechaHora().toString(), DATE_TIME_FORMATTER);
+
+        TurnoEntity turnoEntity = new TurnoEntity();
+        turnoEntity.setPaciente(pacienteEntity);
+        turnoEntity.setExtractor(extractorEntity);
+        turnoEntity.setEstudio(estudioEntity);
+        turnoEntity.setFechaHora(fechaHora);
+        turnoEntity.setObservaciones(newTurnoDTO.getObservaciones());
+
+        TurnoEntity newTurno = turnoRepository.save(turnoEntity);
+
+        return modelMapper.map(newTurno, TurnoDTO.class);
     }
 
     @Override
@@ -80,6 +104,30 @@ public class TurnoServiceImpl implements TurnoService {
     @Override
     public List<TurnoDTO> programarTurnos(LocalDate fecha) {
         // TODO: Implementar la lógica para programar turnos
-      return null;
+        List<DisponibilidadTurnosEntity> disponibilidadTurnosEntities = disponibilidadTurnosRepository.findAll();
+        List<ExtractorDTO> extractorDTOList = extractorService.getAllExtractores();
+        List<TurnoEntity> turnoEntities = turnoRepository.findTurnoEntitiesByFecha(fecha);
+        List<TurnoDTO> turnoDTOS = new ArrayList<>();
+
+        if(turnoEntities.isEmpty()){
+
+            for(ExtractorDTO extractorDTO: extractorDTOList){
+                for(DisponibilidadTurnosEntity disponibilidadTurnosEntity: disponibilidadTurnosEntities){
+                    TurnoEntity turnoEntity = new TurnoEntity();
+                    turnoEntity.setStatus(TurnoStatus.DISPONIBLE);
+                    turnoEntity.setPaciente(null);
+                    turnoEntity.setEstudio(null);
+                    turnoEntity.setObservaciones(null);
+                    turnoEntity.setExtractor(modelMapper.map(extractorDTO, ExtractorEntity.class));
+                    turnoEntity.setFechaHora(fecha.atTime(disponibilidadTurnosEntity.getHoraInicio()));
+
+                    TurnoEntity turnoAgregado = turnoRepository.save(turnoEntity);
+
+                    turnoDTOS.add(modelMapper.map(turnoAgregado, TurnoDTO.class));
+                }
+            }
+        }
+
+      return turnoDTOS;
     }
 }
