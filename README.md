@@ -141,7 +141,7 @@ VALUES (1, 'Laura Pérez', 'ENF1234'),
 
 ---
 
-### ✅ `POST /api/v1/turnos`
+### ✅ `PUT /api/v1/turnos`
 
  - El paciente, extractor y estudio deben existir.
    - Si alguno no existe, se debe retornar un error `400` con el mensaje 
@@ -292,7 +292,7 @@ La solución debe cumplir con los requisitos funcionales, de comunicación entre
   (para poblar el combo de estudios en el alta de turno)
 - GET /api/v1/extractores/{id}/turnos 
   (para obtener los turnos de un extractor específico)
-- POST /api/v1/turnos  
+- PUT /api/v1/turnos  
   (para guardar/agendar un nuevo turno)
 
 ---
