@@ -23,7 +23,6 @@ export class TurnosListComponent {
 
   ngOnInit() {
   this.cargarTurnos({});
-  console.log(this.turnos)
   }
 
   onFiltrar(obj: FiltroTurnos) {
@@ -35,7 +34,8 @@ export class TurnosListComponent {
     //TODO: Obtener los turnos que solo tengan el status 'OCUPADO'
     this.tSrv.getAllTurnos().subscribe({
       next: (turnos) => {
-        this.turnos = turnos;
+        
+        this.turnos = turnos.filter(turno => turno.status ==  "OCUPADO");
       },
       error: (error) => {
        console.error('Error al cargar reservas:', error);

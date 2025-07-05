@@ -5,24 +5,28 @@
       <label class="block mb-1 text-sm font-medium text-gray-700">Paciente</label>
       <select class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
         <option value="">[Seleccionar paciente]</option>
-        <option>[Paciente 1]</option>
-        <option>[Paciente 2]</option>
+        @for(p of pacientes; track p.id){
+            <option [value]="p.id">{{p.nombre_completo}}</option>
+        }
+        
       </select>
     </div>
     <div>
       <label class="block mb-1 text-sm font-medium text-gray-700">Estudio</label>
       <select class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
         <option value="">[Seleccionar estudio]</option>
-        <option>[Estudio 1]</option>
-        <option>[Estudio 2]</option>
+        @for(e of estudios; track e.id){
+            <option [value]="e.id">{{e.nombre_estudio}}</option>
+        }
       </select>
     </div>
     <div>
       <label class="block mb-1 text-sm font-medium text-gray-700">Extractor</label>
       <select class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
         <option value="">[Seleccionar extractor]</option>
-        <option>[Extractor 1]</option>
-        <option>[Extractor 2]</option>
+        @for(e of extractores; track e.id){
+            <option [value]="e.id">{{e.nombre_completo}}</option>
+        }
       </select>
     </div>
     <div>
