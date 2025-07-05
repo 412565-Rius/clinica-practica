@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import {Component, Input} from '@angular/core';
+import {Turno} from "../../models/turno.model";
 
 @Component({
   selector: 'app-alta-turno',
@@ -7,5 +8,6 @@ import { Component } from '@angular/core';
   templateUrl: './alta-turno.component.html'
 })
 export class AltaTurnoComponent {
+  @Input() turnosList: Turno[] = [];
 
 }
