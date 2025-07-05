@@ -24,7 +24,7 @@ export class TurnoService {
   }
 
   altaTurno(datos: TurnoInput): Observable<Turno> {
-    return this.http.post<Turno>(ApiConfig.TURNOS, datos);
+    return this.http.put<Turno>(ApiConfig.TURNOS, datos);
   }
 
   programarTurnos(fecha: string): Observable<any> {
