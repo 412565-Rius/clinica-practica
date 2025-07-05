@@ -18,7 +18,9 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
+import static org.mockito.Mockito.when;
 
 @SpringBootTest
 public class TurnoServiceTest {
@@ -100,29 +102,26 @@ public class TurnoServiceTest {
         PacienteEntity pacienteEntity = new PacienteEntity(1L, "Paciente1",localDate);
         EstudioEntity estudioEntity = new EstudioEntity(1L, "Estudio1", "Descripcion1");
 
+        LocalDateTime localDateTime = LocalDateTime.now();
         TurnoEntity turnoEntity = new TurnoEntity();
         turnoEntity.setId(1L);
-        turnoEntity.setFechaHora(LocalDateTime.now());
+        turnoEntity.setFechaHora(localDateTime);
         turnoEntity.setExtractor(extractorEntity);
         turnoEntity.setPaciente(pacienteEntity);
         turnoEntity.setEstudio(estudioEntity);
         turnoEntity.setObservaciones("Observacion1");
 
-        
-        //        Encuesta encuesta = new Encuesta();
-//        encuesta.setId(1L);
-//        encuesta.setTitulo("Encuesta 1");
-//        encuesta.setPreguntas(List.of(new Pregunta(), new Pregunta()));
-//
-//        when(encuestaRepository.findAll()).thenReturn(List.of(encuesta));
-//
-//        List<EncuestaDTO> result = encuestaService.getAllSurveysWithoutQuestions();
-//
-//        assertEquals(1, result.size());
-//        EncuestaDTO dto = result.get(0);
-//        assertEquals(1L, dto.getId());
-//        assertEquals("Encuesta 1", dto.getTitulo());
-//        assertEquals(2, dto.getCantidadPreguntas());
+        when(turnoRepository.findAll()).thenReturn(List.of(turnoEntity));
+
+        List<TurnoDTO> result = turnoService.getAllTurnos();
+
+        assertEquals(1, result.size());
+        TurnoDTO turnoDTO = result.get(0);
+        assertEquals(1L, turnoDTO.getId());
+        assertEquals(localDateTime, turnoDTO.getFechaHora());
+        assertEquals("abcde", turnoDTO.getExtractor().getMatricula());
+        assertEquals("Paciente1", turnoDTO.getPaciente().getNombreCompleto());
+        assertEquals("Estudio1", turnoDTO.getEstudio().getNombreEstudio());
     }
 
 

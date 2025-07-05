@@ -22,7 +22,8 @@ export class TurnosListComponent {
   constructor(private tSrv: TurnoService) { }
 
   ngOnInit() {
-    this.cargarTurnos({});
+  this.cargarTurnos({});
+  console.log(this.turnos)
   }
 
   onFiltrar(obj: FiltroTurnos) {
@@ -32,5 +33,14 @@ export class TurnosListComponent {
 
   cargarTurnos(obj: FiltroTurnos) {
     //TODO: Obtener los turnos que solo tengan el status 'OCUPADO'
+    this.tSrv.getAllTurnos().subscribe({
+      next: (turnos) => {
+        this.turnos = turnos;
+      },
+      error: (error) => {
+       console.error('Error al cargar reservas:', error);
+         this.error = 'Error al cargar las reservas';
+      }
+    });
   }
 }
