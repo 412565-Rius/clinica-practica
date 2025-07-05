@@ -1,0 +1,151 @@
+name: Autograding Tests
+'on':
+  - push
+  - workflow_dispatch
+  - repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: getTurnosTest
+      id: test1
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: getTurnosTest
+        setup-command: ''
+        command: mvn test -Dtest="AppTest#getTurnosTest"
+        timeout: 10
+        max-score: 2
+    - name: getTurnosByEstudioTest
+      id: test2
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: getTurnosByEstudioTest
+        setup-command: ''
+        command: mvn test -Dtest="AppTest#getTurnosByEstudioTest"
+        timeout: 10
+        max-score: 2
+    - name: getTurnosByExtractorTest
+      id: test3
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: getTurnosByExtractorTest
+        setup-command: ''
+        command: mvn test -Dtest="AppTest#getTurnosByExtractorTest"
+        timeout: 10
+        max-score: 2
+    - name: getTurnosByFechaHoraTest
+      id: test4
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: getTurnosByFechaHoraTest
+        setup-command: ''
+        command: mvn test -Dtest="AppTest#getTurnosByFechaHoraTest"
+        timeout: 10
+        max-score: 2
+    - name: getTurnosByPacienteTest
+      id: test5
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: getTurnosByPacienteTest
+        setup-command: ''
+        command: mvn test -Dtest="AppTest#getTurnosByPacienteTest"
+        timeout: 10
+        max-score: 2
+    - name: createNewTurnoHappyPathTest
+      id: test6
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: createNewTurnoHappyPathTest
+        setup-command: ''
+        command: mvn test -Dtest="AppTest#createNewTurnoHappyPathTest"
+        timeout: 10
+        max-score: 5
+    - name: createTurnoFailPacienteTest
+      id: test7
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: createTurnoFailPacienteTest
+        setup-command: ''
+        command: mvn test -Dtest="AppTest#createTurnoFailPacienteTest"
+        timeout: 10
+        max-score: 5
+    - name: createTurnoFailExtractorTest
+      id: test8
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: createTurnoFailExtractorTest
+        setup-command: ''
+        command: mvn test -Dtest="AppTest#createTurnoFailExtractorTest"
+        timeout: 10
+        max-score: 5
+    - name: createTurnoFailEstudioTest
+      id: test9
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: createTurnoFailEstudioTest
+        setup-command: ''
+        command: mvn test -Dtest="AppTest#createTurnoFailEstudioTest"
+        timeout: 10
+        max-score: 5
+    - name: createTurnoFailPacienteTieneTurnoMismoDiaTest
+      id: test10
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: createTurnoFailPacienteTieneTurnoMismoDiaTest
+        setup-command: ''
+        command: mvn test -Dtest="AppTest#createTurnoFailPacienteTieneTurnoMismoDiaTest"
+        timeout: 10
+        max-score: 5
+    - name: createTurnoFailTurnoExtractorOcupadoTest
+      id: test11
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: createTurnoFailTurnoExtractorOcupadoTest
+        setup-command: ''
+        command: mvn test -Dtest="AppTest#createTurnoFailTurnoExtractorOcupadoTest"
+        timeout: 10
+        max-score: 5
+    - name: programarTurnosHappyPathTest
+      id: test12
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: programarTurnosHappyPathTest
+        setup-command: ''
+        command: mvn test -Dtest="AppTest#programarTurnosHappyPathTest"
+        timeout: 10
+        max-score: 15
+    - name: programarTurnosFailDiaYaProgramado
+      id: test13
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: programarTurnosFailDiaYaProgramado
+        setup-command: ''
+        command: mvn test -Dtest="AppTest#programarTurnosFailDiaYaProgramado"
+        timeout: 10
+        max-score: 15
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        TEST_RESULT1: "${{steps.test1.outputs.result}}"
+        TEST_RESULT2: "${{steps.test2.outputs.result}}"
+        TEST_RESULT3: "${{steps.test3.outputs.result}}"
+        TEST_RESULT4: "${{steps.test4.outputs.result}}"
+        TEST_RESULT5: "${{steps.test5.outputs.result}}"
+        TEST_RESULT6: "${{steps.test6.outputs.result}}"
+        TEST_RESULT7: "${{steps.test7.outputs.result}}"
+        TEST_RESULT8: "${{steps.test8.outputs.result}}"
+        TEST_RESULT9: "${{steps.test9.outputs.result}}"
+        TEST_RESULT10: "${{steps.test10.outputs.result}}"
+        TEST_RESULT11: "${{steps.test11.outputs.result}}"
+        TEST_RESULT12: "${{steps.test12.outputs.result}}"
+        TEST_RESULT13: "${{steps.test13.outputs.result}}"
+      with:
+        runners: test1, test2, test3, test4, test5, test6, test7, test8, test9, test10, test11, test12, test13
