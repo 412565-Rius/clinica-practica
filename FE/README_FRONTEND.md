@@ -67,7 +67,7 @@ La solución debe cumplir con los requisitos funcionales, de comunicación entre
   (para poblar el combo de estudios en el alta de turno)
 - GET /api/v1/extractores/{id}/turnos 
   (para obtener los turnos de un extractor específico)
-- POST /api/v1/turnos  
+- PUT /api/v1/turnos  
   (para guardar/agendar un nuevo turno)
 
 ---
