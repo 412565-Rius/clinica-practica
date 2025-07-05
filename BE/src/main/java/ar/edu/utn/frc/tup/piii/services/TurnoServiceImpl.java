@@ -126,24 +126,21 @@ public class TurnoServiceImpl implements TurnoService {
         }
         List<DisponibilidadTurnosEntity> disponibilidades = disponibilidadTurnosRepository.findAll();
         List<ExtractorDTO> extractorDTOS = extractorService.getAllExtractores();
-        List<TurnoDTO> turnoList1 = new ArrayList<>();
+        List<TurnoDTO> turnoDTOList1 = new ArrayList<>();
         for(ExtractorDTO extractorDTO: extractorDTOS){
-            ExtractorEntity extractorEntity = modelMapper.map(extractorDTO, ExtractorEntity.class);
             for (DisponibilidadTurnosEntity disponibilidad : disponibilidades) {
                 LocalTime time7am = LocalTime.of(6, 59, 0);
                 LocalTime time10am = LocalTime.of(10, 44, 0);
                 if (disponibilidad.getHoraInicio().isAfter(time7am) && disponibilidad.getHoraInicio().isBefore(time10am)) {
-                    TurnoEntity turno = new TurnoEntity();
-                    turno.setExtractor(extractorEntity);
+                    TurnoDTO turno = new TurnoDTO();
+                    turno.setExtractor(extractorDTO);
                     LocalDateTime fechaHora = disponibilidad.getHoraInicio().atDate(fecha);
                     turno.setFechaHora(fechaHora);
                     turno.setStatus(TurnoStatus.DISPONIBLE);
-                    TurnoEntity turnoSaved = turnoRepository.save(turno);
-                    TurnoDTO turnoDTO1 = modelMapper.map(turnoSaved, TurnoDTO.class);
-                    turnoList1.add(turnoDTO1);
+                    turnoDTOList1.add(turno);
                 }
             }
         }
-        return turnoList1;
+        return turnoDTOList1;
         }
 }
