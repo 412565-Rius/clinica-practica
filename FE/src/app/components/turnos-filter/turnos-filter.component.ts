@@ -9,6 +9,7 @@ import { Paciente } from '../../models/paciente.model';
 import { Estudio } from '../../models/estudio.model';
 import { Extractor } from '../../models/extractor.model';
 
+// @ts-ignore
 @Component({
   selector: 'app-turnos-filter',
   standalone: true,
@@ -48,10 +49,56 @@ export class TurnosFilterComponent {
       // TODO: Validar que los valores de los filtros sean correctos antes de enviarlos.
       // TODO: Emitir el evento `aplicarFiltro` con el objeto construido.
       // TODO: Asegurarse de que el formato de la fecha sea correcto si se selecciona el filtro por fecha.
+    const filtro: FiltroTurnos = {};
+
+    switch (this.tipoFiltro) {
+      case 'paciente':
+        if (!this.filtro.paciente_id) {
+          alert('Debe seleccionar un paciente.');
+          return;
+        }
+        filtro.paciente_id = this.filtro.paciente_id;
+        break;
+
+      case 'estudio':
+        if (!this.filtro.estudio_id) {
+          alert('Debe seleccionar un estudio.');
+          return;
+        }
+        filtro.estudio_id = this.filtro.estudio_id;
+        break;
+
+      case 'extractor':
+        if (!this.filtro.extractor_id) {
+          alert('Debe seleccionar un extractor.');
+          return;
+        }
+        filtro.extractor_id = this.filtro.extractor_id;
+        break;
+
+      case 'fecha':
+        if (!this.filtro.fecha) {
+          alert('Debe seleccionar una fecha.');
+          return;
+        }
+
+        const fecha = new Date(this.filtro.fecha);
+        if (isNaN(fecha.getTime())) {
+          alert('La fecha ingresada no es válida.');
+          return;
+        }
+        filtro.fecha = fecha.toISOString().split('T')[0];
+        break;
+
+      default:
+        alert(' seleccionar un tipo de filtro.');
+        return;
+    }
+    this.aplicarFiltro.emit(filtro);
+
   }
 
   onTipoFiltroChange() {
-    // Limpiar todos los filtros menos el seleccionado
     if (this.tipoFiltro !== 'paciente') this.filtro.paciente_id = undefined;
     if (this.tipoFiltro !== 'estudio') this.filtro.estudio_id = undefined;
     if (this.tipoFiltro !== 'extractor') this.filtro.extractor_id = undefined;

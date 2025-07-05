@@ -29,3 +29,14 @@
   </div>
   }
 </div>
+
+<h2>Turnos disponibles</h2>
+
+<div *ngFor="let turno of turnos">
+  <div *ngIf="turno.disponible"> <!-- ← el if -->
+    <p>Turno: {{ turno.hora }} - {{ turno.extractor?.nombre }}</p>
+    <button>Seleccionar</button>
+  </div>
+</div>
+
+
