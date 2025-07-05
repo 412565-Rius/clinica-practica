@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { TurnoService } from '../../services/turno.service';
 import { CommonModule, DatePipe, NgClass } from '@angular/common';
 import { TurnosFilterComponent } from '../turnos-filter/turnos-filter.component';

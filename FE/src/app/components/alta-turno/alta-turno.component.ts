@@ -1,12 +1,13 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Estudio } from '../../models/estudio.model';
 import { Extractor } from '../../models/extractor.model';
 import { Paciente } from '../../models/paciente.model';
-import { Turno, FiltroTurnos } from '../../models/turno.model';
+import { Turno, FiltroTurnos, TurnoInput } from '../../models/turno.model';
 import { EstudioService } from '../../services/estudio.service';
 import { ExtractorService } from '../../services/extractor.service';
 import { PacienteService } from '../../services/paciente.service';
 import { TurnoService } from '../../services/turno.service';
+import { identifierName } from '@angular/compiler';
 
 @Component({
   selector: 'app-alta-turno',
@@ -15,21 +16,24 @@ import { TurnoService } from '../../services/turno.service';
   templateUrl: './alta-turno.component.html'
 })
 export class AltaTurnoComponent {
- @Input() filtros: {
-    paciente_id?: number;
-    estudio_id?: number;
-    extractor_id?: number;
-   } = {};
+  @Output() turnoCreado = new EventEmitter<void>();
    pacientes: Paciente[] = [];
    estudios: Estudio[] = [];
    extractores: Extractor[] = [];
    error: string = '';
+   turno: TurnoInput = {
+    paciente_id: 0,
+    estudio_id: 0,
+    extractor_id: 0,
+    fechaHora: "",
+    observaciones: "",
+   };
 
   constructor(
     private pacienteSrv: PacienteService,
     private estudioSrv: EstudioService,
     private extractorSrv: ExtractorService,
-    private tSrv: TurnoService
+    private turnoSrv: TurnoService
   ) {
     this.pacienteSrv.getPacientes().subscribe(resp => this.pacientes = resp);
     this.estudioSrv.getEstudios().subscribe(resp => this.estudios = resp);
@@ -69,4 +73,30 @@ export class AltaTurnoComponent {
    }   
   })
  }
+
+  onSubmit(): void {
+    console.log(this.turnoCreado);
+    
+    if (this.turno.fechaHora) {
+      console.log(this.turno.fechaHora);
+      
+    }
+
+   this.turnoSrv.altaTurno(this.turno).subscribe({
+    next: () => {
+      this.turnoCreado.emit();
+      this.resetForm();
+    }
+   })    
+  }
+
+   resetForm(): void {
+    this.turno = {
+    paciente_id: 0,
+    estudio_id: 0,
+    extractor_id: 0,
+    fechaHora: "",
+    observaciones: "",
+    };
+  }
 }

@@ -31,13 +31,13 @@
     </div>
     <div>
       <label class="block mb-1 text-sm font-medium text-gray-700">Fecha y Hora</label>
-      <input class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400" type="datetime-local" />
+      <input class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400 " type="datetime-local" />
       <div class="text-xs text-gray-400 mt-1">Horario válido: 07:00 - 10:45</div>
     </div>
     <div>
       <label class="block mb-1 text-sm font-medium text-gray-700">Observaciones</label>
       <input class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400" type="text" />
     </div>
-    <button class="w-full bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition-colors font-semibold" type="submit">Guardar Turno</button>
+    <button class="w-full bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition-colors font-semibold" (click)="onSubmit()">Guardar Turno</button>
   </form>
 </div>

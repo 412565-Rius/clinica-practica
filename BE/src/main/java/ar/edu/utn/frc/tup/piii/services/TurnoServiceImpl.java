@@ -54,13 +54,11 @@ public class TurnoServiceImpl implements TurnoService {
         ExtractorEntity extractorEntity = modelMapper.map(extractorDTO, ExtractorEntity.class);
         EstudioEntity estudioEntity = modelMapper.map(estudioDTO, EstudioEntity.class);
 
-        LocalDateTime fechaHora = LocalDateTime.parse(newTurnoDTO.getFechaHora().toString(), DATE_TIME_FORMATTER);
-
         TurnoEntity turnoEntity = new TurnoEntity();
         turnoEntity.setPaciente(pacienteEntity);
         turnoEntity.setExtractor(extractorEntity);
         turnoEntity.setEstudio(estudioEntity);
-        turnoEntity.setFechaHora(fechaHora);
+        turnoEntity.setFechaHora(newTurnoDTO.getFechaHora());
         turnoEntity.setObservaciones(newTurnoDTO.getObservaciones());
 
         newTurno = turnoRepository.save(turnoEntity);

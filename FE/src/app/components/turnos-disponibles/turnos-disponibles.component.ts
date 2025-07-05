@@ -16,11 +16,6 @@ import { Extractor } from '../../models/extractor.model';
     templateUrl: './turnos-disponibles.component.html',
 })
 export class TurnosDisponiblesComponent implements OnInit{
-   @Input() filtros: {
-    paciente_id?: number;
-    estudio_id?: number;
-    extractor_id?: number;
-   } = {};
    turnos: Turno[] = [];
    pacientes: Paciente[] = [];
    estudios: Estudio[] = [];
@@ -40,8 +35,6 @@ export class TurnosDisponiblesComponent implements OnInit{
   
   ngOnInit(): void {
     this.cargarTurnos({});  
-    console.log(this.turnos);
-    
  }
 
  cargarTurnos(obj: FiltroTurnos) {
