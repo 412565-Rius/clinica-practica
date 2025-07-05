@@ -18,10 +18,9 @@
         @for (turno of turnosList; track $index) {
           <div class="font-medium text-gray-700">{{ turno.fechaHora }}</div>
           <div class="text-sm text-gray-500">{{ turno.extractor?.nombre_completo }}</div>
-          <button class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition-colors font-semibold mt-2">Seleccionar</button>
-
         }
       </div>
+      <button class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition-colors font-semibold mt-2">Seleccionar</button>
     </li>
   </ul>
   @if (false) {

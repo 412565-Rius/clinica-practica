@@ -3,7 +3,6 @@ import { TurnoService } from '../../services/turno.service';
 import { CommonModule, DatePipe, NgClass } from '@angular/common';
 import { TurnosFilterComponent } from '../turnos-filter/turnos-filter.component';
 import { FiltroTurnos, Turno } from '../../models/turno.model';
-import {Subscription} from "rxjs";
 
 @Component({
   selector: 'app-turnos-list',
@@ -17,13 +16,11 @@ import {Subscription} from "rxjs";
 })
 export class TurnosListComponent {
   turnos: Turno[] = [];
-  filtro: FiltroTurnos = {
-
-  };
+  filtro: FiltroTurnos = {};
   error: string = '';
 
   constructor(private tSrv: TurnoService) { }
-  sus : Subscription = new Subscription();
+
   ngOnInit() {
     this.cargarTurnos({});
   }
@@ -35,14 +32,5 @@ export class TurnosListComponent {
 
   cargarTurnos(obj: FiltroTurnos) {
     //TODO: Obtener los turnos que solo tengan el status 'OCUPADO'
-    this.sus.add(this.tSrv.getTurnos(filtro).subscribe({
-      next:(turno : Turno[]) =>{
-        this.turnos = turno
-        console.log("TurnoList", this.turnos)
-      },
-      error:(error) =>{
-        console.error("Error al obtener", error)
-      }
-    }))
   }
 }
