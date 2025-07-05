@@ -1,8 +1,7 @@
 name: Autograding Tests
 'on':
-  - push
-  - workflow_dispatch
-  - repository_dispatch
+- workflow_dispatch
+- repository_dispatch
 permissions:
   checks: write
   actions: read
@@ -14,138 +13,137 @@ jobs:
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
-    - name: getTurnosTest
-      id: test1
+    - name: Create New Turno Happy Path Test
+      id: create-new-turno-happy-path-test
       uses: classroom-resources/autograding-command-grader@v1
       with:
-        test-name: getTurnosTest
+        test-name: Create New Turno Happy Path Test
         setup-command: ''
-        command: mvn test -Dtest="AppTest#getTurnosTest"
+        command: mvn -f BE/pom.xml test -Dtest="AppTest#createNewTurnoHappyPathTest"
+        timeout: 10
+        max-score: 5
+    - name: Get Turnos By Estudio Test
+      id: get-turnos-by-estudio-test
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Get Turnos By Estudio Test
+        setup-command: ''
+        command: mvn -f BE/pom.xml test -Dtest="AppTest#getTurnosByEstudioTest"
         timeout: 10
         max-score: 2
-    - name: getTurnosByEstudioTest
-      id: test2
+    - name: Get Turnos By Extractor Test
+      id: get-turnos-by-extractor-test
       uses: classroom-resources/autograding-command-grader@v1
       with:
-        test-name: getTurnosByEstudioTest
+        test-name: Get Turnos By Extractor Test
         setup-command: ''
-        command: mvn test -Dtest="AppTest#getTurnosByEstudioTest"
+        command: mvn -f BE/pom.xml test -Dtest="AppTest#getTurnosByExtractorTest"
         timeout: 10
         max-score: 2
-    - name: getTurnosByExtractorTest
-      id: test3
+    - name: Get Turnos By Fecha Hora Test
+      id: get-turnos-by-fecha-hora-test
       uses: classroom-resources/autograding-command-grader@v1
       with:
-        test-name: getTurnosByExtractorTest
+        test-name: Get Turnos By Fecha Hora Test
         setup-command: ''
-        command: mvn test -Dtest="AppTest#getTurnosByExtractorTest"
+        command: mvn -f BE/pom.xml test -Dtest="AppTest#getTurnosByFechaHoraTest"
         timeout: 10
         max-score: 2
-    - name: getTurnosByFechaHoraTest
-      id: test4
+    - name: Get Turnos By Paciente Test
+      id: get-turnos-by-paciente-test
       uses: classroom-resources/autograding-command-grader@v1
       with:
-        test-name: getTurnosByFechaHoraTest
+        test-name: Get Turnos By Paciente Test
         setup-command: ''
-        command: mvn test -Dtest="AppTest#getTurnosByFechaHoraTest"
+        command: mvn -f BE/pom.xml test -Dtest="AppTest#getTurnosByPacienteTest"
         timeout: 10
         max-score: 2
-    - name: getTurnosByPacienteTest
-      id: test5
+    - name: Create New Turno Happy Path Test
+      id: create-new-turno-happy-path-test
       uses: classroom-resources/autograding-command-grader@v1
       with:
-        test-name: getTurnosByPacienteTest
+        test-name: Create New Turno Happy Path Test
         setup-command: ''
-        command: mvn test -Dtest="AppTest#getTurnosByPacienteTest"
-        timeout: 10
-        max-score: 2
-    - name: createNewTurnoHappyPathTest
-      id: test6
-      uses: classroom-resources/autograding-command-grader@v1
-      with:
-        test-name: createNewTurnoHappyPathTest
-        setup-command: ''
-        command: mvn test -Dtest="AppTest#createNewTurnoHappyPathTest"
+        command: mvn -f BE/pom.xml test -Dtest="AppTest#createTurnoFailPacienteTest"
         timeout: 10
         max-score: 5
-    - name: createTurnoFailPacienteTest
-      id: test7
+    - name: Create Turno Fail Extractor Test
+      id: create-turno-fail-extractor-test
       uses: classroom-resources/autograding-command-grader@v1
       with:
-        test-name: createTurnoFailPacienteTest
+        test-name: Create Turno Fail Extractor Test
         setup-command: ''
-        command: mvn test -Dtest="AppTest#createTurnoFailPacienteTest"
+        command: mvn -f BE/pom.xml test -Dtest="AppTest#createTurnoFailExtractorTest"
         timeout: 10
         max-score: 5
-    - name: createTurnoFailExtractorTest
-      id: test8
+    - name: Create Turno Fail Estudio Test
+      id: create-turno-fail-estudio-test
       uses: classroom-resources/autograding-command-grader@v1
       with:
-        test-name: createTurnoFailExtractorTest
+        test-name: Create Turno Fail Estudio Test
         setup-command: ''
-        command: mvn test -Dtest="AppTest#createTurnoFailExtractorTest"
+        command: mvn -f BE/pom.xml test -Dtest="AppTest#createTurnoFailEstudioTest"
         timeout: 10
         max-score: 5
-    - name: createTurnoFailEstudioTest
-      id: test9
+    - name: Create Turno Fail Paciente Tiene Turno Mismo Dia Test
+      id: create-turno-fail-paciente-tiene-turno-mismo-dia-test
       uses: classroom-resources/autograding-command-grader@v1
       with:
-        test-name: createTurnoFailEstudioTest
+        test-name: Create Turno Fail Paciente Tiene Turno Mismo Dia Test
         setup-command: ''
-        command: mvn test -Dtest="AppTest#createTurnoFailEstudioTest"
+        command: mvn -f BE/pom.xml test -Dtest="AppTest#createTurnoFailPacienteTieneTurnoMismoDiaTest"
         timeout: 10
         max-score: 5
-    - name: createTurnoFailPacienteTieneTurnoMismoDiaTest
-      id: test10
+    - name: Create Turno Fail Turno Extractor Ocupado Test
+      id: create-turno-fail-turno-extractor-ocupado-test
       uses: classroom-resources/autograding-command-grader@v1
       with:
-        test-name: createTurnoFailPacienteTieneTurnoMismoDiaTest
+        test-name: Create Turno Fail Turno Extractor Ocupado Test
         setup-command: ''
-        command: mvn test -Dtest="AppTest#createTurnoFailPacienteTieneTurnoMismoDiaTest"
+        command: mvn -f BE/pom.xml test -Dtest="AppTest#createTurnoFailTurnoExtractorOcupadoTest"
         timeout: 10
         max-score: 5
-    - name: createTurnoFailTurnoExtractorOcupadoTest
-      id: test11
+    - name: Create Turno Fail Paciente Test
+      id: create-turno-fail-paciente-test
       uses: classroom-resources/autograding-command-grader@v1
       with:
-        test-name: createTurnoFailTurnoExtractorOcupadoTest
+        test-name: Create Turno Fail Paciente Test
         setup-command: ''
-        command: mvn test -Dtest="AppTest#createTurnoFailTurnoExtractorOcupadoTest"
+        command: mvn -f BE/pom.xml test -Dtest="AppTest#createTurnoFailPacienteTest"
         timeout: 10
         max-score: 5
-    - name: programarTurnosHappyPathTest
-      id: test12
+    - name: Programar Turnos Happy Path Test
+      id: programar-turnos-happy-path-test
       uses: classroom-resources/autograding-command-grader@v1
       with:
-        test-name: programarTurnosHappyPathTest
+        test-name: Programar Turnos Happy Path Test
         setup-command: ''
-        command: mvn test -Dtest="AppTest#programarTurnosHappyPathTest"
+        command: mvn -f BE/pom.xml test -Dtest="AppTest#programarTurnosHappyPathTest"
         timeout: 10
         max-score: 15
-    - name: programarTurnosFailDiaYaProgramado
-      id: test13
+    - name: Programar Turnos Fail Dia Ya Programado Test
+      id: programar-turnos-fail-dia-ya-programado-test
       uses: classroom-resources/autograding-command-grader@v1
       with:
-        test-name: programarTurnosFailDiaYaProgramado
+        test-name: Programar Turnos Fail Dia Ya Programado Test
         setup-command: ''
-        command: mvn test -Dtest="AppTest#programarTurnosFailDiaYaProgramado"
+        command: mvn -f BE/pom.xml test -Dtest="AppTest#programarTurnosFailDiaYaProgramado"
         timeout: 10
         max-score: 15
     - name: Autograding Reporter
       uses: classroom-resources/autograding-grading-reporter@v1
       env:
-        TEST_RESULT1: "${{steps.test1.outputs.result}}"
-        TEST_RESULT2: "${{steps.test2.outputs.result}}"
-        TEST_RESULT3: "${{steps.test3.outputs.result}}"
-        TEST_RESULT4: "${{steps.test4.outputs.result}}"
-        TEST_RESULT5: "${{steps.test5.outputs.result}}"
-        TEST_RESULT6: "${{steps.test6.outputs.result}}"
-        TEST_RESULT7: "${{steps.test7.outputs.result}}"
-        TEST_RESULT8: "${{steps.test8.outputs.result}}"
-        TEST_RESULT9: "${{steps.test9.outputs.result}}"
-        TEST_RESULT10: "${{steps.test10.outputs.result}}"
-        TEST_RESULT11: "${{steps.test11.outputs.result}}"
-        TEST_RESULT12: "${{steps.test12.outputs.result}}"
-        TEST_RESULT13: "${{steps.test13.outputs.result}}"
+        CREATE-NEW-TURNO-HAPPY-PATH-TEST_RESULTS: "${{steps.create-new-turno-happy-path-test.outputs.result}}"
+        GET-TURNOS-BY-ESTUDIO-TEST_RESULTS: "${{steps.get-turnos-by-estudio-test.outputs.result}}"
+        GET-TURNOS-BY-EXTRACTOR-TEST_RESULTS: "${{steps.get-turnos-by-extractor-test.outputs.result}}"
+        GET-TURNOS-BY-FECHA-HORA-TEST_RESULTS: "${{steps.get-turnos-by-fecha-hora-test.outputs.result}}"
+        GET-TURNOS-BY-PACIENTE-TEST_RESULTS: "${{steps.get-turnos-by-paciente-test.outputs.result}}"
+        CREATE-TURNO-FAIL-EXTRACTOR-TEST_RESULTS: "${{steps.create-turno-fail-extractor-test.outputs.result}}"
+        CREATE-TURNO-FAIL-ESTUDIO-TEST_RESULTS: "${{steps.create-turno-fail-estudio-test.outputs.result}}"
+        CREATE-TURNO-FAIL-PACIENTE-TIENE-TURNO-MISMO-DIA-TEST_RESULTS: "${{steps.create-turno-fail-paciente-tiene-turno-mismo-dia-test.outputs.result}}"
+        CREATE-TURNO-FAIL-TURNO-EXTRACTOR-OCUPADO-TEST_RESULTS: "${{steps.create-turno-fail-turno-extractor-ocupado-test.outputs.result}}"
+        CREATE-TURNO-FAIL-PACIENTE-TEST_RESULTS: "${{steps.create-turno-fail-paciente-test.outputs.result}}"
+        PROGRAMAR-TURNOS-HAPPY-PATH-TEST_RESULTS: "${{steps.programar-turnos-happy-path-test.outputs.result}}"
+        PROGRAMAR-TURNOS-FAIL-DIA-YA-PROGRAMADO-TEST_RESULTS: "${{steps.programar-turnos-fail-dia-ya-programado-test.outputs.result}}"
       with:
-        runners: test1, test2, test3, test4, test5, test6, test7, test8, test9, test10, test11, test12, test13
+        runners: create-new-turno-happy-path-test,get-turnos-by-estudio-test,get-turnos-by-extractor-test,get-turnos-by-fecha-hora-test,get-turnos-by-paciente-test,create-new-turno-happy-path-test,create-turno-fail-extractor-test,create-turno-fail-estudio-test,create-turno-fail-paciente-tiene-turno-mismo-dia-test,create-turno-fail-turno-extractor-ocupado-test,create-turno-fail-paciente-test,programar-turnos-happy-path-test,programar-turnos-fail-dia-ya-programado-test
