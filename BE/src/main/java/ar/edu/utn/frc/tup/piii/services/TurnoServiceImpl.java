@@ -42,6 +42,10 @@ public class TurnoServiceImpl implements TurnoService {
     @Override
     public TurnoDTO createTurno(NewTurnoDTO newTurnoDTO) {
         // TODO: Implementar la lógica para agendar un turno
+        List<TurnoEntity> turnoEntities = turnoRepository.findTurnoEntitiesByFecha(newTurnoDTO.getFechaHora().toLocalDate());
+        TurnoEntity newTurno = new TurnoEntity();
+        if(turnoEntities.isEmpty()){
+
         PacienteDTO pacienteDTO = pacienteService.getPacienteById(newTurnoDTO.getPacienteId());
         ExtractorDTO extractorDTO = extractorService.getExtractorById(newTurnoDTO.getExtractorId());
         EstudioDTO estudioDTO = estudioService.getEstudioById(newTurnoDTO.getEstudioId());
@@ -59,7 +63,8 @@ public class TurnoServiceImpl implements TurnoService {
         turnoEntity.setFechaHora(fechaHora);
         turnoEntity.setObservaciones(newTurnoDTO.getObservaciones());
 
-        TurnoEntity newTurno = turnoRepository.save(turnoEntity);
+        newTurno = turnoRepository.save(turnoEntity);
+        }
 
         return modelMapper.map(newTurno, TurnoDTO.class);
     }

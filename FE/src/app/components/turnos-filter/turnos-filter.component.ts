@@ -48,6 +48,7 @@ export class TurnosFilterComponent {
       // TODO: Validar que los valores de los filtros sean correctos antes de enviarlos.
       // TODO: Emitir el evento `aplicarFiltro` con el objeto construido.
       // TODO: Asegurarse de que el formato de la fecha sea correcto si se selecciona el filtro por fecha.
+      
   }
 
   onTipoFiltroChange() {
