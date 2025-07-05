@@ -4,6 +4,7 @@ import ar.edu.utn.frc.tup.piii.dtos.NewTurnoDTO;
 import ar.edu.utn.frc.tup.piii.dtos.TurnoDTO;
 import ar.edu.utn.frc.tup.piii.services.TurnoService;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -23,15 +24,24 @@ public class TurnoController {
 
     @GetMapping("/turnos")
     public ResponseEntity<List<TurnoDTO>> getTurnos(
-            @RequestParam(name = "estudio_id") Optional<Long> estudioId,
-            @RequestParam(name = "extractor_id") Optional<Long> extractorId,
-            @RequestParam(name = "paciente_id") Optional<Long> pacienteId,
-            @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd") @RequestParam Optional<LocalDate> fecha
+            @RequestParam(name = "estudio_id" , required = false) Optional<Long> estudioId,
+            @RequestParam(name = "extractor_id" , required = false) Optional<Long> extractorId,
+            @RequestParam(name = "paciente_id", required = false ) Optional<Long> pacienteId,
+            @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd" ) @RequestParam (required = false) Optional<LocalDate> fecha
     ) {
         // TODO: Validar parametros recibidos y retornar la respuesta adecuada
         //  Orden de prioridad en la validación: extractorId, pacienteId, fecha, estudioId
         //  Por default (ningun parametro), retornar todos los turnos.
-        return null;
+        if (extractorId.isPresent()){
+            return ResponseEntity.ok(turnoService.getAllTurnosByExtractor(extractorId.get()));
+        } else if (pacienteId.isPresent()){
+            return ResponseEntity.ok(turnoService.getAllTurnosByPaciente (pacienteId.get()));
+        } else if (fecha.isPresent()) {
+            return ResponseEntity.ok(turnoService.getAllTurnosByFecha(fecha.get()));
+        }else if (estudioId.isPresent()) {
+            return ResponseEntity.ok(turnoService.getAllTurnosByEstudio(estudioId.get()));
+        }else
+        return ResponseEntity.ok(turnoService.getAllTurnos());
     }
 
     @PutMapping("/turnos")
