@@ -5,7 +5,6 @@
     <select
       id="extractor"
       name="extractor"
-      [(ngModel)]="extractorList."
       class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
       <option value="">Todos</option>
       @for (extractor of extractorList; track $index) {
@@ -16,8 +15,10 @@
   <ul class="flex flex-wrap gap-4">
     <li class="w-1/4 flex flex-col items-center justify-between bg-white shadow-md rounded-lg p-4 hover:bg-blue-50 transition-colors">
       <div>
-        <div class="font-medium text-gray-700">Fecha y Hora</div>
-        <div class="text-sm text-gray-500">Extractor: Nombre del extractor</div>
+        @for (turno of turnosList; track $index) {
+          <div class="font-medium text-gray-700">{{ turno.fechaHora }}</div>
+          <div class="text-sm text-gray-500">{{ turno.extractor?.nombre_completo }}</div>
+        }
       </div>
       <button class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition-colors font-semibold mt-2">Seleccionar</button>
     </li>
