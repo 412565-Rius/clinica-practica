@@ -2,15 +2,10 @@
   <h2 class="text-2xl mb-6 font-semibold text-blue-800 text-center">Turnos Disponibles</h2>
   <div class="mb-6">
     <label class="block mb-1 text-sm font-medium text-gray-700">Filtrar por extractor</label>
-    <select
-      id="extractor"
-      name="extractor"
-      [(ngModel)]="extractorList."
-      class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+    <select class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
       <option value="">Todos</option>
-      @for (extractor of extractorList; track $index) {
-        <option [value]="extractor">{{ extractor }}</option>
-      }
+      <option>[Extractor 1]</option>
+      <option>[Extractor 2]</option>
     </select>
   </div>
   <ul class="flex flex-wrap gap-4">
