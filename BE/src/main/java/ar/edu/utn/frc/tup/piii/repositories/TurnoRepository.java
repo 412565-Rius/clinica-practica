@@ -22,4 +22,5 @@ public interface TurnoRepository extends JpaRepository<TurnoEntity, Long> {
     @Query("SELECT t FROM TurnoEntity t WHERE CAST(t.fechaHora AS DATE) = :date")
     List<TurnoEntity> findTurnoEntitiesByFecha(@Param(value = "date") LocalDate date);
 
+    List<TurnoEntity> createTurnoByFecha(LocalDate fecha);
 }
