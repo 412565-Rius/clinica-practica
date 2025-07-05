@@ -34,7 +34,7 @@ public class TurnoController {
         return null;
     }
 
-    @PostMapping("/turnos")
+    @PutMapping("/turnos")
     public ResponseEntity<TurnoDTO> createNewTurno(@RequestBody NewTurnoDTO newTurnoDTO) {
         return ResponseEntity.ok(turnoService.createTurno(newTurnoDTO));
     }
