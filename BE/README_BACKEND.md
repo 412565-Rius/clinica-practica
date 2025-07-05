@@ -141,7 +141,7 @@ VALUES (1, 'Laura Pérez', 'ENF1234'),
 
 ---
 
-### ✅ `POST /api/v1/turnos`
+### ✅ `PUT /api/v1/turnos`
 
  - El paciente, extractor y estudio deben existir.
    - Si alguno no existe, se debe retornar un error `400` con el mensaje 
