@@ -17,6 +17,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -37,7 +38,18 @@ public class TurnoServiceImpl implements TurnoService {
     @Override
     public TurnoDTO createTurno(NewTurnoDTO newTurnoDTO) {
         // TODO: Implementar la lógica para agendar un turno
-       return null;
+
+        Optional<ExtractorDTO> extractorDTOOptional = Optional.ofNullable(extractorService.getExtractorById(newTurnoDTO.getExtractorId()));
+        Optional<PacienteDTO> pacienteDTOOptional = Optional.ofNullable(pacienteService.getPacienteById(newTurnoDTO.getPacienteId()));
+
+        TurnoEntity turnoEntity = new TurnoEntity();
+
+        turnoEntity.setExtractor(modelMapper.map(extractorDTOOptional.get(), ExtractorEntity.class));
+        turnoEntity.setPaciente(modelMapper.map(pacienteDTOOptional.get(), PacienteEntity.class));
+        turnoEntity.setFechaHora(newTurnoDTO.getFechaHora());
+        turnoEntity.setObservaciones(newTurnoDTO.getObservaciones());
+        turnoEntity = turnoRepository.save(turnoEntity);
+        return modelMapper.map(turnoEntity, TurnoDTO.class);
     }
 
     @Override

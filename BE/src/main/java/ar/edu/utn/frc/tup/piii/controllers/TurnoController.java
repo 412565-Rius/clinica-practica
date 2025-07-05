@@ -31,7 +31,15 @@ public class TurnoController {
         // TODO: Validar parametros recibidos y retornar la respuesta adecuada
         //  Orden de prioridad en la validación: extractorId, pacienteId, fecha, estudioId
         //  Por default (ningun parametro), retornar todos los turnos.
-        return null;
+        if(extractorId.isPresent()){
+            return ResponseEntity.ok( turnoService.getAllTurnosByExtractor(extractorId.get()));
+        }else if (pacienteId.isPresent()){
+            return ResponseEntity.ok(turnoService.getAllTurnosByPaciente(pacienteId.get()));
+        } else if (fecha.isPresent()){
+            return ResponseEntity.ok(turnoService.getAllTurnosByFecha(fecha.get()));
+        } else {
+            return ResponseEntity.ok(turnoService.getAllTurnos());
+        }
     }
 
     @PutMapping("/turnos")
