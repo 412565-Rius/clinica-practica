@@ -22,6 +22,15 @@ jobs:
         command: mvn -f BE/pom.xml test -Dtest="AppTest#createNewTurnoHappyPathTest"
         timeout: 10
         max-score: 5
+    - name: Get Turnos Test
+      id: get-turnos-test
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Get Turnos Test
+        setup-command: ''
+        command: mvn -f BE/pom.xml test -Dtest="AppTest#getTurnosTest"
+        timeout: 10
+        max-score: 2
     - name: Get Turnos By Estudio Test
       id: get-turnos-by-estudio-test
       uses: classroom-resources/autograding-command-grader@v1
@@ -58,11 +67,11 @@ jobs:
         command: mvn -f BE/pom.xml test -Dtest="AppTest#getTurnosByPacienteTest"
         timeout: 10
         max-score: 2
-    - name: Create New Turno Happy Path Test
-      id: create-new-turno-happy-path-test
+    - name: Create Turno Fail Paciente Test
+      id: create-turno-fail-paciente-test
       uses: classroom-resources/autograding-command-grader@v1
       with:
-        test-name: Create New Turno Happy Path Test
+        test-name: Create Turno Fail Paciente Test
         setup-command: ''
         command: mvn -f BE/pom.xml test -Dtest="AppTest#createTurnoFailPacienteTest"
         timeout: 10
@@ -103,15 +112,6 @@ jobs:
         command: mvn -f BE/pom.xml test -Dtest="AppTest#createTurnoFailTurnoExtractorOcupadoTest"
         timeout: 10
         max-score: 5
-    - name: Create Turno Fail Paciente Test
-      id: create-turno-fail-paciente-test
-      uses: classroom-resources/autograding-command-grader@v1
-      with:
-        test-name: Create Turno Fail Paciente Test
-        setup-command: ''
-        command: mvn -f BE/pom.xml test -Dtest="AppTest#createTurnoFailPacienteTest"
-        timeout: 10
-        max-score: 5
     - name: Programar Turnos Happy Path Test
       id: programar-turnos-happy-path-test
       uses: classroom-resources/autograding-command-grader@v1
@@ -134,6 +134,7 @@ jobs:
       uses: classroom-resources/autograding-grading-reporter@v1
       env:
         CREATE-NEW-TURNO-HAPPY-PATH-TEST_RESULTS: "${{steps.create-new-turno-happy-path-test.outputs.result}}"
+        GET-TURNOS-TEST_RESULTS: "${{steps.get-turnos-test.outputs.result}}"
         GET-TURNOS-BY-ESTUDIO-TEST_RESULTS: "${{steps.get-turnos-by-estudio-test.outputs.result}}"
         GET-TURNOS-BY-EXTRACTOR-TEST_RESULTS: "${{steps.get-turnos-by-extractor-test.outputs.result}}"
         GET-TURNOS-BY-FECHA-HORA-TEST_RESULTS: "${{steps.get-turnos-by-fecha-hora-test.outputs.result}}"
@@ -146,4 +147,4 @@ jobs:
         PROGRAMAR-TURNOS-HAPPY-PATH-TEST_RESULTS: "${{steps.programar-turnos-happy-path-test.outputs.result}}"
         PROGRAMAR-TURNOS-FAIL-DIA-YA-PROGRAMADO-TEST_RESULTS: "${{steps.programar-turnos-fail-dia-ya-programado-test.outputs.result}}"
       with:
-        runners: create-new-turno-happy-path-test,get-turnos-by-estudio-test,get-turnos-by-extractor-test,get-turnos-by-fecha-hora-test,get-turnos-by-paciente-test,create-new-turno-happy-path-test,create-turno-fail-extractor-test,create-turno-fail-estudio-test,create-turno-fail-paciente-tiene-turno-mismo-dia-test,create-turno-fail-turno-extractor-ocupado-test,create-turno-fail-paciente-test,programar-turnos-happy-path-test,programar-turnos-fail-dia-ya-programado-test
+        runners: get-turnos-test,get-turnos-by-estudio-test,get-turnos-by-extractor-test,get-turnos-by-fecha-hora-test,get-turnos-by-paciente-test,create-new-turno-happy-path-test,create-turno-fail-extractor-test,create-turno-fail-estudio-test,create-turno-fail-paciente-tiene-turno-mismo-dia-test,create-turno-fail-turno-extractor-ocupado-test,create-turno-fail-paciente-test,programar-turnos-happy-path-test,programar-turnos-fail-dia-ya-programado-test
