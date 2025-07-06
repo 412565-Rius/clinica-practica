@@ -17,7 +17,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -35,29 +34,10 @@ public class TurnoServiceImpl implements TurnoService {
 
     private final DisponibilidadTurnosRepository disponibilidadTurnosRepository;
 
-
     @Override
     public TurnoDTO createTurno(NewTurnoDTO newTurnoDTO) {
         // TODO: Implementar la lógica para agendar un turno
-
-        ExtractorDTO extractorDTO = extractorService.getExtractorById(newTurnoDTO.getExtractorId());
-        if (extractorDTO == null) {
-            throw new EntityNotFoundException();
-        }
-
-        PacienteDTO pacienteDTO = pacienteService.getPacienteById(newTurnoDTO.getPacienteId());
-        if (pacienteDTO == null) {
-            throw new EntityNotFoundException();
-        }
-
-        TurnoEntity turnoEntity = new TurnoEntity();
-        turnoEntity.setExtractor(modelMapper.map(extractorDTO, ExtractorEntity.class));
-        turnoEntity.setPaciente(modelMapper.map(pacienteDTO, PacienteEntity.class));
-        turnoEntity.setFechaHora(newTurnoDTO.getFechaHora());
-        turnoEntity.setObservaciones(newTurnoDTO.getObservaciones());
-
-        turnoEntity = turnoRepository.save(turnoEntity);
-        return modelMapper.map(turnoEntity, TurnoDTO.class);
+       return null;
     }
 
     @Override
@@ -100,29 +80,6 @@ public class TurnoServiceImpl implements TurnoService {
     @Override
     public List<TurnoDTO> programarTurnos(LocalDate fecha) {
         // TODO: Implementar la lógica para programar turnos
-        List<TurnoEntity> ListTurno = turnoRepository.findTurnoEntitiesByFecha(fecha);
-        if (ListTurno.isEmpty()){
-            List<DisponibilidadTurnosEntity> disponibilidades = disponibilidadTurnosRepository.findAll();
-            List<TurnoDTO> turnosGenerados = new ArrayList<>();
-
-            List<ExtractorDTO> extractoresDTOs = extractorService.getAllExtractores();
-            for(ExtractorDTO extractorDTO :extractoresDTOs ) {
-                ExtractorEntity extractorEntity = modelMapper.map(extractorDTO, ExtractorEntity.class);
-                for (DisponibilidadTurnosEntity disponibilidad : disponibilidades) {
-                    LocalDateTime fechaHora = disponibilidad.getHoraInicio().atDate(fecha);
-                    TurnoEntity turno = new TurnoEntity();
-                    turno.setFechaHora(fechaHora);
-                    turno.setStatus(TurnoStatus.DISPONIBLE);
-                    turno.setExtractor(extractorEntity);
-                    turno = turnoRepository.save(turno);
-                    turnosGenerados.add(modelMapper.map(turno, TurnoDTO.class));
-                }
-            }
-            return turnosGenerados;
-        }
-        else  {
-            throw new ResponseStatusException(HttpStatusCode.valueOf(400), "se detecto un error inesperado");
-        }
-
+      return null;
     }
 }
