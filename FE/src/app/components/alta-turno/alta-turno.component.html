@@ -1,10 +1,19 @@
 <div class="max-w-lg mx-auto bg-white shadow-lg rounded-xl p-8">
   <h2 class="text-2xl mb-6 font-semibold text-blue-800 text-center">Alta de Turno</h2>
-  <form class="space-y-5">
+
+  @if (error) {
+    <div class="bg-red-50 text-red-600 px-3 py-2 rounded mb-4 border border-red-200 text-sm">{{ error }}</div>
+  }
+
+  <form #turnoForm="ngForm" (ngSubmit)="onSubmit()" class="space-y-5">
     <div>
       <label class="block mb-1 text-sm font-medium text-gray-700">Paciente</label>
-      <select class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
-        <option value="">[Seleccionar paciente]</option>
+      <select
+        [(ngModel)]="turno.paciente_id"
+        name="paciente_id"
+        required
+        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+        <option value="0">[Seleccionar paciente]</option>
         @for(p of pacientes; track p.id){
             <option [value]="p.id">{{p.nombre_completo}}</option>
         }
@@ -13,8 +22,12 @@
     </div>
     <div>
       <label class="block mb-1 text-sm font-medium text-gray-700">Estudio</label>
-      <select class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
-        <option value="">[Seleccionar estudio]</option>
+      <select
+        [(ngModel)]="turno.estudio_id"
+        name="estudio_id"
+        required
+        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+        <option value="0">[Seleccionar estudio]</option>
         @for(e of estudios; track e.id){
             <option [value]="e.id">{{e.nombre_estudio}}</option>
         }
@@ -22,8 +35,12 @@
     </div>
     <div>
       <label class="block mb-1 text-sm font-medium text-gray-700">Extractor</label>
-      <select class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
-        <option value="">[Seleccionar extractor]</option>
+      <select
+        [(ngModel)]="turno.extractor_id"
+        name="extractor_id"
+        required
+        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+        <option value="0">[Seleccionar extractor]</option>
         @for(e of extractores; track e.id){
             <option [value]="e.id">{{e.nombre_completo}}</option>
         }
@@ -31,13 +48,35 @@
     </div>
     <div>
       <label class="block mb-1 text-sm font-medium text-gray-700">Fecha y Hora</label>
-      <input class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400 " type="datetime-local" />
+      <input
+        [(ngModel)]="turno.fechaHora"
+        name="fechaHora"
+        required
+        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+        type="datetime-local" />
       <div class="text-xs text-gray-400 mt-1">Horario válido: 07:00 - 10:45</div>
     </div>
     <div>
       <label class="block mb-1 text-sm font-medium text-gray-700">Observaciones</label>
-      <input class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400" type="text" />
+      <input
+        [(ngModel)]="turno.observaciones"
+        name="observaciones"
+        class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+        type="text" />
     </div>
-    <button class="w-full bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition-colors font-semibold" (click)="onSubmit()">Guardar Turno</button>
+    <div class="flex gap-4">
+      <button
+        type="submit"
+        [disabled]="!turnoForm.valid"
+        class="flex-1 bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition-colors font-semibold disabled:bg-gray-400">
+        Guardar Turno
+      </button>
+      <button
+        type="button"
+        (click)="onCancelar()"
+        class="flex-1 bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 transition-colors font-semibold">
+        Cancelar
+      </button>
+    </div>
   </form>
 </div>

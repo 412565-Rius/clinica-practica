@@ -41,30 +41,28 @@ public class TurnoServiceImpl implements TurnoService {
 
     @Override
     public TurnoDTO createTurno(NewTurnoDTO newTurnoDTO) {
-        // TODO: Implementar la lógica para agendar un turno
-        List<TurnoEntity> turnoEntities = turnoRepository.findTurnoEntitiesByFecha(newTurnoDTO.getFechaHora().toLocalDate());
-        TurnoEntity newTurno = new TurnoEntity();
-        if(turnoEntities.isEmpty()){
-
+        // Validate that the entities exist
         PacienteDTO pacienteDTO = pacienteService.getPacienteById(newTurnoDTO.getPacienteId());
         ExtractorDTO extractorDTO = extractorService.getExtractorById(newTurnoDTO.getExtractorId());
         EstudioDTO estudioDTO = estudioService.getEstudioById(newTurnoDTO.getEstudioId());
 
+        // Map DTOs to entities
         PacienteEntity pacienteEntity = modelMapper.map(pacienteDTO, PacienteEntity.class);
         ExtractorEntity extractorEntity = modelMapper.map(extractorDTO, ExtractorEntity.class);
         EstudioEntity estudioEntity = modelMapper.map(estudioDTO, EstudioEntity.class);
 
+        // Create new turno entity
         TurnoEntity turnoEntity = new TurnoEntity();
         turnoEntity.setPaciente(pacienteEntity);
         turnoEntity.setExtractor(extractorEntity);
         turnoEntity.setEstudio(estudioEntity);
         turnoEntity.setFechaHora(newTurnoDTO.getFechaHora());
         turnoEntity.setObservaciones(newTurnoDTO.getObservaciones());
+        turnoEntity.setStatus(TurnoStatus.OCUPADO); // Set status as OCUPADO when creating a new appointment
 
-        newTurno = turnoRepository.save(turnoEntity);
-        }
-
-        return modelMapper.map(newTurno, TurnoDTO.class);
+        // Save and return
+        TurnoEntity savedTurno = turnoRepository.save(turnoEntity);
+        return modelMapper.map(savedTurno, TurnoDTO.class);
     }
 
     @Override
@@ -88,6 +86,12 @@ public class TurnoServiceImpl implements TurnoService {
     @Override
     public List<TurnoDTO> getAllTurnosByFecha(LocalDate fecha) {
         List<TurnoEntity> turnoEntities = turnoRepository.findTurnoEntitiesByFecha(fecha);
+        return modelMapper.map(turnoEntities, new TypeToken<List<TurnoDTO>>() {}.getType());
+    }
+
+    @Override
+    public List<TurnoDTO> getAllTurnosByFechaHora(LocalDateTime fechaHora) {
+        List<TurnoEntity> turnoEntities = turnoRepository.findTurnoEntitiesByFechaHora(fechaHora);
         return modelMapper.map(turnoEntities, new TypeToken<List<TurnoDTO>>() {}.getType());
     }
 

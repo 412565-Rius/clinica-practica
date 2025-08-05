@@ -24,6 +24,7 @@ export class TurnoService {
   }
 
   altaTurno(datos: TurnoInput): Observable<Turno> {
+    // Backend creates a new appointment, not updates existing one
     return this.http.put<Turno>(ApiConfig.TURNOS, datos);
   }
 

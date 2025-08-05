@@ -16,6 +16,7 @@ public interface TurnoService {
     List<TurnoDTO> getAllTurnosByPaciente(Long pacienteId);
     List<TurnoDTO> getAllTurnosByEstudio(Long estudioId);
     List<TurnoDTO> getAllTurnosByFecha(LocalDate fecha);
+    List<TurnoDTO> getAllTurnosByFechaHora(LocalDateTime fechaHora);
     List<TurnoDTO> getAllTurnos();
     List<TurnoDTO> programarTurnos(LocalDate fecha);
 }

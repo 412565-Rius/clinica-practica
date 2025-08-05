@@ -14,7 +14,7 @@ import java.util.Locale;
 @Repository
 public interface TurnoRepository extends JpaRepository<TurnoEntity, Long> {
 
-    List<TurnoEntity> findTurnoEntitiesByExtractorId(Long medicoId);
+    List<TurnoEntity> findTurnoEntitiesByExtractorId(Long extractorId);
     List<TurnoEntity> findTurnoEntitiesByPacienteId(Long pacienteId);
     List<TurnoEntity> findTurnoEntitiesByEstudioId(Long estudioId);
     List<TurnoEntity> findTurnoEntitiesByFechaHora(LocalDateTime fechaHora);

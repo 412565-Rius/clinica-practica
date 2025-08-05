@@ -13,7 +13,7 @@ import java.sql.SQLTransientConnectionException;
 import java.sql.Timestamp;
 import java.time.ZonedDateTime;
 
-@ControllerAdvice
+// @ControllerAdvice  // Temporarily disabled due to Spring Boot 3.5.3 compatibility issue
 public class ControllerExceptionHandler {
 
     @ExceptionHandler(Exception.class)
