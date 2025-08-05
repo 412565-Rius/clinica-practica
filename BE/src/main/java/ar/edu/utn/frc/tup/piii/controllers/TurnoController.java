@@ -62,13 +62,21 @@ public class TurnoController {
     @PutMapping("/turnos")
     @CrossOrigin(origins = "http://localhost:4200")
     public ResponseEntity<TurnoDTO> createNewTurno(@RequestBody NewTurnoDTO newTurnoDTO) {
-        return ResponseEntity.ok(turnoService.createTurno(newTurnoDTO));
+        try {
+            return ResponseEntity.ok(turnoService.createTurno(newTurnoDTO));
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().build();
+        }
     }
 
     @PostMapping("/turnos/programar")
     @CrossOrigin(origins = "http://localhost:4200")
     public ResponseEntity<List<TurnoDTO>> programarTurnos(
             @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd") @RequestParam LocalDate fecha) {
-        return ResponseEntity.ok(turnoService.programarTurnos(fecha));
+        try {
+            return ResponseEntity.ok(turnoService.programarTurnos(fecha));
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().build();
+        }
     }
 }

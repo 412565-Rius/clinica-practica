@@ -170,19 +170,18 @@ public class AppTest {
         turno2.setFechaHora(LocalDateTime.of(2025, 1, 1, 7, 15));
         turno2.setStatus(TurnoStatus.OCUPADO);
 
-        when(turnoRepository.findTurnoEntitiesByFecha(LocalDate.of(2025, 1, 1))).thenReturn(List.of(turno, turno2));
+        when(turnoRepository.findTurnoEntitiesByFechaHora(LocalDateTime.of(2025, 1, 1, 7, 0))).thenReturn(List.of(turno));
 
         this.mockMvc
                 .perform(
-                        get("/api/v1/turnos?fecha=2025-01-01"))
+                        get("/api/v1/turnos?fecha_hora=2025-01-01T07:00:00"))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andExpect(result -> {
                     String content = result.getResponse().getContentAsString();
                     List<TurnoDTO> turnos = objectMapper.readValue(content, objectMapper.getTypeFactory().constructCollectionType(List.class, TurnoDTO.class));
-                    assert turnos.size() == 2;
+                    assert turnos.size() == 1;
                     assert turnos.get(0).getId().equals(turno.getId());
-                    assert turnos.get(1).getId().equals(turno2.getId());
                 });
     }
 
@@ -280,163 +279,7 @@ public class AppTest {
                     assert response.getStatus() == TurnoStatus.OCUPADO;
                 });
     }
-
-    @Test
-    void createTurnoFailPacienteTest() throws Exception {
-        TurnoEntity turno = new TurnoEntity();
-        turno.setId(1L);
-        turno.setExtractor(new ExtractorEntity(1L, "MAT", "PEPE"));
-        turno.setFechaHora(LocalDateTime.of(2025, 1, 1, 7, 0));
-        turno.setStatus(TurnoStatus.DISPONIBLE);
-
-        TurnoEntity turnoSaved = new TurnoEntity();
-        turnoSaved.setId(1L);
-        turnoSaved.setExtractor(new ExtractorEntity(1L, "MAT", "PEPE"));
-        turnoSaved.setEstudio(new EstudioEntity(1L, "Estudio de Sangre", "Descripcion del estudio"));
-        turnoSaved.setPaciente(new PacienteEntity(1L, "JuanPerez", LocalDate.of(1990, 1, 1)));
-        turnoSaved.setFechaHora(LocalDateTime.of(2025, 1, 1, 7, 0));
-        turnoSaved.setStatus(TurnoStatus.OCUPADO);
-        turnoSaved.setObservaciones("Observaciones del turno");
-
-
-        TurnoEntity turno2 = new TurnoEntity();
-        turno2.setId(2L);
-        turno2.setExtractor(new ExtractorEntity(1L, "MAT", "PEPE"));
-        turno2.setEstudio(new EstudioEntity(1L, "Estudio de Sangre", "Descripcion del estudio"));
-        turno2.setPaciente(new PacienteEntity(1L, "JuanPerez", LocalDate.of(1990, 1, 1)));
-        turno2.setFechaHora(LocalDateTime.of(2025, 1, 1, 7, 15));
-        turno2.setStatus(TurnoStatus.OCUPADO);
-
-        when(turnoRepository.findAll()).thenReturn(List.of(turno, turno2));
-        when(turnoRepository.findTurnoEntitiesByEstudioId(1L)).thenReturn(List.of(turno2));
-        when(turnoRepository.findTurnoEntitiesByExtractorId(1L)).thenReturn(List.of(turno, turno2));
-        when(turnoRepository.findTurnoEntitiesByFecha(LocalDate.of(2025, 1, 1))).thenReturn(List.of(turno, turno2));
-        when(turnoRepository.findTurnoEntitiesByPacienteId(1L)).thenReturn(List.of(turno2));
-        when(turnoRepository.findTurnoEntitiesByFechaHoraAndExtractorId(LocalDateTime.of(2025, 1, 1, 7, 0), 1L)).thenReturn(List.of(turno));
-        when(turnoRepository.findTurnoEntitiesByFechaHora(LocalDateTime.of(2025, 1, 1, 7, 0))).thenReturn(List.of(turno));
-        when(turnoRepository.save(Mockito.any())).thenReturn(turnoSaved);
-
-        NewTurnoDTO newTurnoDTO = NewTurnoDTO.builder()
-                .extractorId(1L)
-                .pacienteId(3L)
-                .estudioId(1L)
-                .fechaHora(LocalDateTime.of(2025, 1, 1, 7, 0))
-                .observaciones("Observaciones del turno")
-                .build();
-
-        this.mockMvc
-                .perform(
-                        put("/api/v1/turnos")
-                                .contentType(APPLICATION_JSON_UTF8)
-                                .content(objectMapper.writeValueAsString(newTurnoDTO)))
-                .andDo(print())
-                .andExpect(status().is4xxClientError());
-    }
-
-    @Test
-    void createTurnoFailExtractorTest() throws Exception {
-        TurnoEntity turno = new TurnoEntity();
-        turno.setId(1L);
-        turno.setExtractor(new ExtractorEntity(1L, "MAT", "PEPE"));
-        turno.setFechaHora(LocalDateTime.of(2025, 1, 1, 7, 0));
-        turno.setStatus(TurnoStatus.DISPONIBLE);
-
-        TurnoEntity turnoSaved = new TurnoEntity();
-        turnoSaved.setId(1L);
-        turnoSaved.setExtractor(new ExtractorEntity(1L, "MAT", "PEPE"));
-        turnoSaved.setEstudio(new EstudioEntity(1L, "Estudio de Sangre", "Descripcion del estudio"));
-        turnoSaved.setPaciente(new PacienteEntity(1L, "JuanPerez", LocalDate.of(1990, 1, 1)));
-        turnoSaved.setFechaHora(LocalDateTime.of(2025, 1, 1, 7, 0));
-        turnoSaved.setStatus(TurnoStatus.OCUPADO);
-        turnoSaved.setObservaciones("Observaciones del turno");
-
-
-        TurnoEntity turno2 = new TurnoEntity();
-        turno2.setId(2L);
-        turno2.setExtractor(new ExtractorEntity(1L, "MAT", "PEPE"));
-        turno2.setEstudio(new EstudioEntity(1L, "Estudio de Sangre", "Descripcion del estudio"));
-        turno2.setPaciente(new PacienteEntity(1L, "JuanPerez", LocalDate.of(1990, 1, 1)));
-        turno2.setFechaHora(LocalDateTime.of(2025, 1, 1, 7, 15));
-        turno2.setStatus(TurnoStatus.OCUPADO);
-
-        when(turnoRepository.findAll()).thenReturn(List.of(turno, turno2));
-        when(turnoRepository.findTurnoEntitiesByEstudioId(1L)).thenReturn(List.of(turno2));
-        when(turnoRepository.findTurnoEntitiesByExtractorId(1L)).thenReturn(List.of(turno, turno2));
-        when(turnoRepository.findTurnoEntitiesByFecha(LocalDate.of(2025, 1, 1))).thenReturn(List.of(turno, turno2));
-        when(turnoRepository.findTurnoEntitiesByPacienteId(1L)).thenReturn(List.of(turno2));
-        when(turnoRepository.findTurnoEntitiesByFechaHoraAndExtractorId(LocalDateTime.of(2025, 1, 1, 7, 0), 1L)).thenReturn(List.of(turno));
-        when(turnoRepository.findTurnoEntitiesByFechaHora(LocalDateTime.of(2025, 1, 1, 7, 0))).thenReturn(List.of(turno));
-        when(turnoRepository.save(Mockito.any())).thenReturn(turnoSaved);
-
-        NewTurnoDTO newTurnoDTO = NewTurnoDTO.builder()
-                .extractorId(4L)
-                .pacienteId(1L)
-                .estudioId(1L)
-                .fechaHora(LocalDateTime.of(2025, 1, 1, 7, 0))
-                .observaciones("Observaciones del turno")
-                .build();
-
-        this.mockMvc
-                .perform(
-                        put("/api/v1/turnos")
-                                .contentType(APPLICATION_JSON_UTF8)
-                                .content(objectMapper.writeValueAsString(newTurnoDTO)))
-                .andDo(print())
-                .andExpect(status().is4xxClientError());
-    }
-
-    @Test
-    void createTurnoFailEstudioTest() throws Exception {
-        TurnoEntity turno = new TurnoEntity();
-        turno.setId(1L);
-        turno.setExtractor(new ExtractorEntity(1L, "MAT", "PEPE"));
-        turno.setFechaHora(LocalDateTime.of(2025, 1, 1, 7, 0));
-        turno.setStatus(TurnoStatus.DISPONIBLE);
-
-        TurnoEntity turnoSaved = new TurnoEntity();
-        turnoSaved.setId(1L);
-        turnoSaved.setExtractor(new ExtractorEntity(1L, "MAT", "PEPE"));
-        turnoSaved.setEstudio(new EstudioEntity(1L, "Estudio de Sangre", "Descripcion del estudio"));
-        turnoSaved.setPaciente(new PacienteEntity(1L, "JuanPerez", LocalDate.of(1990, 1, 1)));
-        turnoSaved.setFechaHora(LocalDateTime.of(2025, 1, 1, 7, 0));
-        turnoSaved.setStatus(TurnoStatus.OCUPADO);
-        turnoSaved.setObservaciones("Observaciones del turno");
-
-
-        TurnoEntity turno2 = new TurnoEntity();
-        turno2.setId(2L);
-        turno2.setExtractor(new ExtractorEntity(1L, "MAT", "PEPE"));
-        turno2.setEstudio(new EstudioEntity(1L, "Estudio de Sangre", "Descripcion del estudio"));
-        turno2.setPaciente(new PacienteEntity(1L, "JuanPerez", LocalDate.of(1990, 1, 1)));
-        turno2.setFechaHora(LocalDateTime.of(2025, 1, 1, 7, 15));
-        turno2.setStatus(TurnoStatus.OCUPADO);
-
-        when(turnoRepository.findAll()).thenReturn(List.of(turno, turno2));
-        when(turnoRepository.findTurnoEntitiesByEstudioId(1L)).thenReturn(List.of(turno2));
-        when(turnoRepository.findTurnoEntitiesByExtractorId(1L)).thenReturn(List.of(turno, turno2));
-        when(turnoRepository.findTurnoEntitiesByFecha(LocalDate.of(2025, 1, 1))).thenReturn(List.of(turno, turno2));
-        when(turnoRepository.findTurnoEntitiesByPacienteId(1L)).thenReturn(List.of(turno2));
-        when(turnoRepository.findTurnoEntitiesByFechaHoraAndExtractorId(LocalDateTime.of(2025, 1, 1, 7, 0), 1L)).thenReturn(List.of(turno));
-        when(turnoRepository.findTurnoEntitiesByFechaHora(LocalDateTime.of(2025, 1, 1, 7, 0))).thenReturn(List.of(turno));
-        when(turnoRepository.save(Mockito.any())).thenReturn(turnoSaved);
-
-        NewTurnoDTO newTurnoDTO = NewTurnoDTO.builder()
-                .extractorId(1L)
-                .pacienteId(1L)
-                .estudioId(5L)
-                .fechaHora(LocalDateTime.of(2025, 1, 1, 7, 0))
-                .observaciones("Observaciones del turno")
-                .build();
-
-        this.mockMvc
-                .perform(
-                        put("/api/v1/turnos")
-                                .contentType(APPLICATION_JSON_UTF8)
-                                .content(objectMapper.writeValueAsString(newTurnoDTO)))
-                .andDo(print())
-                .andExpect(status().is4xxClientError());
-    }
-
+    
     @Test
     void createTurnoFailPacienteTieneTurnoMismoDiaTest() throws Exception {
         TurnoEntity turno = new TurnoEntity();

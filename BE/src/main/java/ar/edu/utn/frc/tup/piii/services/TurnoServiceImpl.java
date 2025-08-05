@@ -46,6 +46,31 @@ public class TurnoServiceImpl implements TurnoService {
         ExtractorDTO extractorDTO = extractorService.getExtractorById(newTurnoDTO.getExtractorId());
         EstudioDTO estudioDTO = estudioService.getEstudioById(newTurnoDTO.getEstudioId());
 
+        // Business rule validation: Patient can only have 1 appointment per day
+        List<TurnoEntity> pacienteTurnos = turnoRepository.findTurnoEntitiesByPacienteId(newTurnoDTO.getPacienteId());
+        LocalDate appointmentDate = newTurnoDTO.getFechaHora().toLocalDate();
+
+        boolean pacienteHasTurnoSameDay = pacienteTurnos.stream()
+            .anyMatch(turno -> turno.getFechaHora().toLocalDate().equals(appointmentDate) &&
+                      turno.getStatus() == TurnoStatus.OCUPADO);
+
+        if (pacienteHasTurnoSameDay) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                "El paciente ya tiene un turno programado para este día");
+        }
+
+        // Business rule validation: Extractor can only attend one patient per time slot
+        List<TurnoEntity> extractorTurnos = turnoRepository.findTurnoEntitiesByFechaHoraAndExtractorId(
+            newTurnoDTO.getFechaHora(), newTurnoDTO.getExtractorId());
+
+        boolean extractorOccupied = extractorTurnos.stream()
+            .anyMatch(turno -> turno.getStatus() == TurnoStatus.OCUPADO);
+
+        if (extractorOccupied) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                "El extractor ya tiene un turno ocupado en este horario");
+        }
+
         // Map DTOs to entities
         PacienteEntity pacienteEntity = modelMapper.map(pacienteDTO, PacienteEntity.class);
         ExtractorEntity extractorEntity = modelMapper.map(extractorDTO, ExtractorEntity.class);
@@ -110,31 +135,33 @@ public class TurnoServiceImpl implements TurnoService {
      */
     @Override
     public List<TurnoDTO> programarTurnos(LocalDate fecha) {
-        // TODO: Implementar la lógica para programar turnos
         List<DisponibilidadTurnosEntity> disponibilidadTurnosEntities = disponibilidadTurnosRepository.findAll();
         List<ExtractorDTO> extractorDTOList = extractorService.getAllExtractores();
         List<TurnoEntity> turnoEntities = turnoRepository.findTurnoEntitiesByFecha(fecha);
         List<TurnoDTO> turnoDTOS = new ArrayList<>();
 
-        if(turnoEntities.isEmpty()){
+        // Business rule: Cannot program a day that already has appointments
+        if(!turnoEntities.isEmpty()){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                "Ya existen turnos programados para esta fecha");
+        }
 
-            for(ExtractorDTO extractorDTO: extractorDTOList){
-                for(DisponibilidadTurnosEntity disponibilidadTurnosEntity: disponibilidadTurnosEntities){
-                    TurnoEntity turnoEntity = new TurnoEntity();
-                    turnoEntity.setStatus(TurnoStatus.DISPONIBLE);
-                    turnoEntity.setPaciente(null);
-                    turnoEntity.setEstudio(null);
-                    turnoEntity.setObservaciones(null);
-                    turnoEntity.setExtractor(modelMapper.map(extractorDTO, ExtractorEntity.class));
-                    turnoEntity.setFechaHora(fecha.atTime(disponibilidadTurnosEntity.getHoraInicio()));
+        // Create available appointments for all extractors and time slots
+        for(ExtractorDTO extractorDTO: extractorDTOList){
+            for(DisponibilidadTurnosEntity disponibilidadTurnosEntity: disponibilidadTurnosEntities){
+                TurnoEntity turnoEntity = new TurnoEntity();
+                turnoEntity.setStatus(TurnoStatus.DISPONIBLE);
+                turnoEntity.setPaciente(null);
+                turnoEntity.setEstudio(null);
+                turnoEntity.setObservaciones(null);
+                turnoEntity.setExtractor(modelMapper.map(extractorDTO, ExtractorEntity.class));
+                turnoEntity.setFechaHora(fecha.atTime(disponibilidadTurnosEntity.getHoraInicio()));
 
-                    TurnoEntity turnoAgregado = turnoRepository.save(turnoEntity);
-
-                    turnoDTOS.add(modelMapper.map(turnoAgregado, TurnoDTO.class));
-                }
+                TurnoEntity turnoAgregado = turnoRepository.save(turnoEntity);
+                turnoDTOS.add(modelMapper.map(turnoAgregado, TurnoDTO.class));
             }
         }
 
-      return turnoDTOS;
+        return turnoDTOS;
     }
 }

@@ -14,12 +14,14 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.List;
 
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import static org.junit.jupiter.api.Assertions.fail;
 
@@ -111,7 +113,27 @@ class TurnoControllerTest {
 
     @Test
     void createNewTurnoTest() throws Exception {
-        fail("No test implemented yet");
+        // Test creating a new turno
+        TurnoDTO expectedTurno = createSampleTurno(1L);
+
+        when(turnoService.createTurno(any())).thenReturn(expectedTurno);
+
+        String requestBody = """
+            {
+                "fechaHora": "2025-06-20T08:00:00",
+                "observaciones": "Test appointment",
+                "paciente_id": 1,
+                "estudio_id": 1,
+                "extractor_id": 1
+            }
+            """;
+
+        mockMvc.perform(put("/api/v1/turnos")
+                .contentType("application/json")
+                .content(requestBody))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(1))
+                .andExpect(jsonPath("$.status").value("OCUPADO"));
     }
 
     @Test
@@ -126,7 +148,21 @@ class TurnoControllerTest {
 
     @Test
     void programarTurnosTest() throws Exception {
-        fail("No test implemented yet");
+        // Test programming available turnos for a date
+        TurnoDTO availableTurno = createSampleTurno(1L);
+        availableTurno.setStatus(TurnoStatus.DISPONIBLE);
+        availableTurno.setPaciente(null);
+        availableTurno.setEstudio(null);
+
+        List<TurnoDTO> turnos = Arrays.asList(availableTurno);
+
+        when(turnoService.programarTurnos(any(LocalDate.class))).thenReturn(turnos);
+
+        mockMvc.perform(post("/api/v1/turnos/programar")
+                .param("fecha", "2025-06-20"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].status").value("DISPONIBLE"));
     }
 
     private TurnoDTO createSampleTurno(Long id) {
